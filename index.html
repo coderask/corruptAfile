@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>CorruptAFile</title>
+<style>
+  :root {
+    --bg: #0b0b10;
+    --panel: #14141c;
+    --panel-2: #1c1c28;
+    --text: #ececf1;
+    --muted: #8a8a99;
+    --accent: #ff4d6d;
+    --accent-2: #ffb84d;
+    --ok: #4dffa3;
+    --err: #ff6464;
+    --border: #2a2a3a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    user-select: none;
+    overflow: hidden;
+  }
+  .app {
+    display: flex; flex-direction: column;
+    height: 100%; padding: 24px; gap: 16px;
+  }
+  header h1 {
+    margin: 0; font-size: 20px; letter-spacing: 0.5px;
+  }
+  header p {
+    margin: 4px 0 0; color: var(--muted); font-size: 13px;
+  }
+  .drop {
+    flex: 1;
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 10px;
+    background: var(--panel);
+    transition: border-color .15s, background .15s, transform .15s;
+    cursor: pointer;
+    padding: 24px;
+    text-align: center;
+  }
+  .drop.dragover {
+    border-color: var(--accent);
+    background: var(--panel-2);
+    transform: scale(1.01);
+  }
+  .drop .icon {
+    font-size: 42px;
+  }
+  .drop .title {
+    font-size: 16px; font-weight: 600;
+  }
+  .drop .sub {
+    color: var(--muted); font-size: 13px;
+  }
+  .controls {
+    display: flex; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .severity {
+    display: flex; gap: 6px;
+  }
+  .sev-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .12s;
+  }
+  .sev-btn:hover { border-color: var(--accent-2); }
+  .sev-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1a0007;
+    font-weight: 600;
+  }
+  .browse {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .browse:hover { color: var(--text); border-color: var(--accent-2); }
+  .status {
+    min-height: 64px;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    line-height: 1.5;
+    word-break: break-all;
+  }
+  .status.ok { border-color: rgba(77,255,163,0.4); }
+  .status.err { border-color: rgba(255,100,100,0.4); color: var(--err); }
+  .status a {
+    color: var(--accent-2); cursor: pointer; text-decoration: underline;
+  }
+  .footer {
+    color: var(--muted); font-size: 11px; text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>CorruptAFile</h1>
+    <p>Drop a PDF. Get a broken PDF. The original is untouched.</p>
+  </header>
+
+  <div id="drop" class="drop">
+    <div class="icon">📄💥</div>
+    <div class="title">Drop a PDF here</div>
+    <div class="sub">or click to choose a file</div>
+  </div>
+
+  <div class="controls">
+    <div class="severity" id="severity">
+      <button class="sev-btn" data-sev="light">Light</button>
+      <button class="sev-btn active" data-sev="medium">Medium</button>
+      <button class="sev-btn" data-sev="heavy">Heavy</button>
+    </div>
+    <button class="browse" id="browse">Browse…</button>
+  </div>
+
+  <div id="status" class="status">Ready.</div>
+
+  <div class="footer">A corrupted copy is saved next to the original.</div>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>
